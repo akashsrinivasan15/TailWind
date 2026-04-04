@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tailwind Dashboard</title>
+    <link href="./output.css" rel="stylesheet" />
+  </head>
+
+  <body
+    class="bg-gray-100 font-sans text-base sm:text-lg md:text-xl lg:text-2xl"
+  >
+    <!-- NAVBAR -->
+    <nav
+      class="top-0 sticky h-16 bg-white flex justify-between items-center p-4 z-10"
+    >
+      <h1 class="text-xl font-bold">Dashboard</h1>
+      <button id="menuBtn" class="md:hidden text-2xl">☰</button>
+    </nav>
+    <div id="overlay" class="fixed inset-0 bg-black/50 hidden md:hidden"></div>
+
+    <div class="flex">
+      <!-- SIDEBAR -->
+      <aside
+        id="sidebar"
+        class="top-16 right-0 fixed bg-purple-700 text-white h-[calc(100vh-64px)] w-64 transform -translate-x-full md:translate-x-0 md:w-2/6 transition duration-300 ease-in-out md:sticky md:left-0 z-10"
+      >
+        <ul class="space-y-4">
+          <li
+            class="m-5 rounded-3xl px-4 py-2 hover:text-purple-700 hover:bg-white hover:cursor-pointer transition-all duration-300"
+          >
+            Home
+          </li>
+          <li
+            class="m-5 rounded-3xl px-4 py-2 hover:text-purple-700 hover:bg-white hover:cursor-pointer transition-all duration-300"
+          >
+            Profile
+          </li>
+          <li
+            class="m-5 rounded-3xl px-4 py-2 hover:text-purple-700 hover:bg-white hover:cursor-pointer transition-all duration-300"
+          >
+            Settings
+          </li>
+          <li
+            class="m-5 rounded-3xl px-4 py-2 hover:text-purple-700 hover:bg-white hover:cursor-pointer transition-all duration-300"
+          >
+            Logout
+          </li>
+        </ul>
+      </aside>
+
+      <!-- MAIN CONTENT -->
+      <main class="flex-1 p-6">
+        <!-- GRID CARDS -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- CARD -->
+          <div
+            class="bg-white p-6 rounded-xl shadow-lg hover:shadow-2xl transition duration-300"
+          >
+            <h2 class="text-lg font-semibold">Users</h2>
+            <p class="text-gray-500">1200 Active</p>
+          </div>
+
+          <div
+            class="bg-white p-6 rounded-xl shadow-lg hover:scale-105 transition duration-300"
+          >
+            <h2 class="text-lg font-semibold">Revenue</h2>
+            <p class="text-gray-500">$34,000</p>
+          </div>
+
+          <div
+            class="bg-white p-6 rounded-xl shadow-lg hover:rotate-6 transition duration-300"
+          >
+            <h2 class="text-lg font-semibold">Orders</h2>
+            <p class="text-gray-500">320</p>
+          </div>
+        </div>
+         <p class="text-3xl">hello</p>
+     
+
+        <!-- BUTTONS -->
+        <div class="mt-8 space-x-4">
+          <button
+            class="bg-blue-500 text-white px-4 py-2 rounded border hover:bg-white hover:border-blue-500 hover:text-blue-500 transition"
+          >
+            Primary
+          </button>
+
+          <button
+            class="border border-blue-500 text-blue-500 px-4 py-2 rounded hover:bg-blue-500 hover:text-white transition"
+          >
+            Outline
+          </button>
+        </div>
+
+        <!-- FORM -->
+        <form class="mt-8 bg-white p-6 rounded-xl shadow space-y-4 max-w-md">
+          <input
+            type="text"
+            placeholder="Name"
+            class="w-full border p-2 rounded focus:outline-none focus:ring-2 focus:ring-blue-400"
+          />
+
+          <input
+            type="email"
+            placeholder="Email"
+            class="w-full border p-2 rounded focus:ring-2 focus:ring-blue-400"
+          />
+
+          <button
+            class="bg-green-500 text-white px-4 py-2 rounded hover:bg-green-700 transition"
+          >
+            Submit
+          </button>
+        </form>
+
+        <!-- ANIMATION BOX -->
+        <div class="mt-10">
+          <div class="w-20 h-20 bg-red-500 animate-bounce static"></div>
+        </div>
+      </main>
+    </div>
+    <!-- SCRIPT -->
+    <script>
+      const btn = document.getElementById("menuBtn");
+      const sidebar = document.getElementById("sidebar");
+
+      btn.addEventListener("click", () => {
+        sidebar.classList.toggle("-translate-x-full");
+        document.body.classList.toggle("overflow-x-hidden");
+      });
+    </script>
+  </body>
+</html>
